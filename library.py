@@ -4,14 +4,14 @@ library={}
 
 def save_books():
     with open("library.txt","w")as file:
-        for book_id, details in library:
+        for book_id, details in library.items():
             file.write(f"{book_id},{details["title"]},{details["author"]},{details["category"]},{details["copies"]}\n")
 
 def load_books():
     try:
         with open("library.txt","r") as file:
             for line in file:
-                book_id,title,author,category,copies= line.stripe().split(",")
+                book_id,title,author,category,copies= line.strip().split(",")
 
                 library[book_id]={
                     "title":title,
@@ -21,7 +21,7 @@ def load_books():
                 }
     except FileNotFoundError:
         pass
-    load_books()
+load_books()
 
 
 
@@ -55,13 +55,15 @@ while True:
             "copies":copies
         }
         save_books()
+
+
     elif option==2:
         print("====Available Books====")
         if len(library)==0:
             print("No books available!")
             print()
         else:
-            for book_id,details in library.items():
+            for book_id, details in library.items():
                 print("Book ID:",book_id)
                 print("Title :",library[book_id]["title"])
                 print("Author :",library[book_id]["author"])
@@ -124,6 +126,7 @@ while True:
                     print("No book is in Category.")
                     print()
             elif choice==4:
+                print()
                 break
                 
     elif option==4:
@@ -140,27 +143,31 @@ while True:
             if choice==1:
                 print("====Update Title====")
                 book_id=input("Enter Book ID :")
-                if book_id in library[book_id]:
+                if book_id in library:
                     new_title=input("Enter New Title :")
                     library[book_id]["title"]=new_title
+                    print()
             elif choice==2:
                 print("====Update Category====")
                 book_id=input("Enter the Book ID :")
-                if book_id in library[book_id]:
+                if book_id in library:
                     new_category=input("Enter New Category :")
                     library[book_id]["category"]=new_category
+                    print()
             elif choice==3:
                 print("====Update Author====")
                 book_id=input("Enter Book ID :")
-                if book_id in library[book_id]:
+                if book_id in library:
                     new_author=input("Enter New Author :")
                     library[book_id]["author"]=new_author
+                    print()
             elif choice==4:
                 print("====Update Copies====")
                 book_id=input("Enter Book ID :")
-                if book_id in library[book_id]:
+                if book_id in library:
                     new_copies=int(input("Enter New Copies :"))
                     library[book_id]["copies"]=new_copies
+                    print()
             elif choice==5:
                 print()
                 save_books()
